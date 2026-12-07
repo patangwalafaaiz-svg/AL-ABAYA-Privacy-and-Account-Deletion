@@ -14,7 +14,7 @@ export function Footer({ activeRoute, onNavigate }: FooterProps) {
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 lg:flex-row lg:items-center">
           <div>
             <a
-              href="#account-deletion-policy"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('deletion-policy');
@@ -35,7 +35,7 @@ export function Footer({ activeRoute, onNavigate }: FooterProps) {
               className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm"
             >
               <a
-                href="#account-deletion-policy"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('deletion-policy');
@@ -49,7 +49,7 @@ export function Footer({ activeRoute, onNavigate }: FooterProps) {
                 Account Deletion Policy
               </a>
               <a
-                href="#privacy-policy"
+                href="/privacy-policy"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('privacy-policy');
@@ -60,10 +60,10 @@ export function Footer({ activeRoute, onNavigate }: FooterProps) {
                     : 'text-white/75 hover:text-white'
                 }`}
               >
-                Privacy Policy (Placeholder)
+                Privacy Policy
               </a>
               <a
-                href="#terms-and-conditions"
+                href="/#terms-and-conditions"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('terms-conditions');

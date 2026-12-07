@@ -21,7 +21,7 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Left: Official AL ABAYA uploaded logo */}
         <a
-          href="#account-deletion-policy"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('deletion-policy');

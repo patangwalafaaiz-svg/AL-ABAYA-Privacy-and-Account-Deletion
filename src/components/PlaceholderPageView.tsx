@@ -2,7 +2,7 @@ import { ArrowLeft, FileText, Shield, Mail } from 'lucide-react';
 import { BRAND_CONFIG, PLACEHOLDER_PAGES, type PageRoute } from '../data/policyContent';
 
 interface PlaceholderPageViewProps {
-  route: Exclude<PageRoute, 'deletion-policy'>;
+  route: Exclude<PageRoute, 'deletion-policy' | 'privacy-policy'>;
   onNavigateToPolicy: () => void;
 }
 
@@ -11,12 +11,7 @@ export function PlaceholderPageView({
   onNavigateToPolicy,
 }: PlaceholderPageViewProps) {
   const isHome = route === 'home';
-  const content =
-    route === 'home'
-      ? PLACEHOLDER_PAGES.home
-      : route === 'privacy-policy'
-        ? PLACEHOLDER_PAGES.privacy
-        : PLACEHOLDER_PAGES.terms;
+  const content = isHome ? PLACEHOLDER_PAGES.home : PLACEHOLDER_PAGES.terms;
 
   return (
     <section

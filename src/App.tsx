@@ -6,12 +6,16 @@ import { WhatHappensSection } from './components/WhatHappensSection';
 import { DataRetentionSection } from './components/DataRetentionSection';
 import { DeletionStatusSection } from './components/DeletionStatusSection';
 import { SupportSection } from './components/SupportSection';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { PlaceholderPageView } from './components/PlaceholderPageView';
 import { Footer } from './components/Footer';
 import { type PageRoute } from './data/policyContent';
 
-function getRouteFromHash(): PageRoute {
+function getRouteFromLocation(): PageRoute {
   if (typeof window === 'undefined') return 'deletion-policy';
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/privacy-policy') return 'privacy-policy';
+
   const hash = window.location.hash;
   if (hash === '#home') return 'home';
   if (hash === '#privacy-policy') return 'privacy-policy';
@@ -19,27 +23,44 @@ function getRouteFromHash(): PageRoute {
   return 'deletion-policy';
 }
 
+const PAGE_TITLES: Record<PageRoute, string> = {
+  'deletion-policy': 'AL ABAYA – Account Deletion Policy',
+  'privacy-policy': 'AL ABAYA Privacy Policy',
+  home: 'AL ABAYA – Marketplace Overview',
+  'terms-conditions': 'AL ABAYA – Terms & Conditions',
+};
+
 export default function App() {
-  const [activeRoute, setActiveRoute] = useState<PageRoute>(getRouteFromHash);
+  const [activeRoute, setActiveRoute] = useState<PageRoute>(getRouteFromLocation);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setActiveRoute(getRouteFromHash());
+    const syncRoute = () => {
+      setActiveRoute(getRouteFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[activeRoute];
+  }, [activeRoute]);
 
   const handleNavigate = (route: PageRoute) => {
     setActiveRoute(route);
-    const hashMap: Record<PageRoute, string> = {
-      'deletion-policy': '#account-deletion-policy',
-      home: '#home',
-      'privacy-policy': '#privacy-policy',
-      'terms-conditions': '#terms-and-conditions',
+    const targetUrlMap: Record<PageRoute, string> = {
+      'deletion-policy': '/',
+      'privacy-policy': '/privacy-policy',
+      home: '/#home',
+      'terms-conditions': '/#terms-and-conditions',
     };
-    if (window.location.hash !== hashMap[route]) {
-      window.history.pushState(null, '', hashMap[route]);
+    const nextUrl = targetUrlMap[route];
+    const currentUrl = window.location.pathname + window.location.hash;
+    if (currentUrl !== nextUrl) {
+      window.history.pushState(null, '', nextUrl);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -65,6 +86,10 @@ export default function App() {
             <DeletionStatusSection />
             <SupportSection />
           </>
+        ) : activeRoute === 'privacy-policy' ? (
+          <PrivacyPolicyPage
+            onNavigateToDeletionPolicy={() => handleNavigate('deletion-policy')}
+          />
         ) : (
           <PlaceholderPageView
             route={activeRoute}

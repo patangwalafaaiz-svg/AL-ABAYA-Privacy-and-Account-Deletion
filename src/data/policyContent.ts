@@ -35,10 +35,10 @@ export const BRAND_CONFIG = {
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'privacy-policy', label: 'Privacy Policy', href: '#privacy-policy' },
-  { id: 'terms-conditions', label: 'Terms & Conditions', href: '#terms-and-conditions' },
-  { id: 'deletion-policy', label: 'Account Deletion Policy', href: '#account-deletion-policy' },
+  { id: 'home', label: 'Home', href: '/#home' },
+  { id: 'privacy-policy', label: 'Privacy Policy', href: '/privacy-policy' },
+  { id: 'terms-conditions', label: 'Terms & Conditions', href: '/#terms-and-conditions' },
+  { id: 'deletion-policy', label: 'Account Deletion Policy', href: '/' },
 ];
 
 export const HERO_CONTENT = {
