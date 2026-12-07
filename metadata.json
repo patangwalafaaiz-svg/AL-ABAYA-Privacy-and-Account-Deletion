@@ -1,0 +1,6 @@
+{
+  "name": "AL ABAYA – Account Deletion Policy",
+  "description": "Official Account Deletion Policy for AL ABAYA Customer and Seller apps. Learn how to request account deletion, request statuses, and data retention.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
